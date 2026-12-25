@@ -1,0 +1,23 @@
+name: portal
+
+services:
+  portal:
+    build: .
+    image: portal:${IMAGE_TAG:-latest}
+    ports:
+      - "5000:5000"
+    volumes:
+      - portal-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/')"]
+      interval: 5s
+      retries: 5
+
+  test:
+    build: .
+    profiles: ["test"]
+    command: ["python", "-m", "pytest", "-v", "-p", "no:cacheprovider", "--junitxml=/tmp/results.xml"]
+
+volumes:
+  portal-data:
+    name: portal-data

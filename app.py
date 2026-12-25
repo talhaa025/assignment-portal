@@ -1,3 +1,4 @@
+﻿import os
 import json, os
 from urllib.parse import urlparse
 from flask import Flask, request, render_template_string
@@ -272,4 +273,4 @@ def index():
     return render_template_string(PAGE, errors=errors, ok=ok, items=load())
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5000")))
