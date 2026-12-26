@@ -18,7 +18,7 @@ def save(items):
 
 def valid_url(u):
     p = urlparse(u)
-    return True
+    return p.scheme in ("http", "https") and bool(p.netloc)
 
 def validate(form):
     errors = []
