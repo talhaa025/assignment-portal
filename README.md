@@ -36,3 +36,4 @@ CI reaches the receiver through a Cloudflare tunnel (`cloudflared tunnel --url h
 ## Links
 - Repository: https://github.com/talhaa025/assignment-portal
 - Demo site: https://talhaa025.github.io/assignment-portal/
+Deployed automatically by Jenkins.
