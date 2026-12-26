@@ -41,8 +41,8 @@ pipeline {
                 sh 'docker compose up -d --no-build --wait --wait-timeout 60 portal'
                 sh '''docker compose exec -T portal python -c "import urllib.request; print(urllib.request.urlopen('http://localhost:5000/').status)"'''
             }
-
-                    stage('Push to Docker Hub') {
+        }
+        stage('Push to Docker Hub') {
             steps {
                 withCredentials([usernamePassword(credentialsId: 'dockerhub', usernameVariable: 'DH_USER', passwordVariable: 'DH_TOKEN')]) {
                     sh '''
@@ -53,7 +53,6 @@ pipeline {
                     '''
                 }
             }
-        }
         }
     }
     post {
