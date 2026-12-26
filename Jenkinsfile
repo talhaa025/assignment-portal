@@ -41,6 +41,19 @@ pipeline {
                 sh 'docker compose up -d --no-build --wait --wait-timeout 60 portal'
                 sh '''docker compose exec -T portal python -c "import urllib.request; print(urllib.request.urlopen('http://localhost:5000/').status)"'''
             }
+
+                    stage('Push to Docker Hub') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub', usernameVariable: 'DH_USER', passwordVariable: 'DH_TOKEN')]) {
+                    sh '''
+                        echo "$DH_TOKEN" | docker login -u "$DH_USER" --password-stdin
+                        docker tag portal:$IMAGE_TAG "$DH_USER/portal:$GIT_COMMIT"
+                        docker push "$DH_USER/portal:$GIT_COMMIT"
+                        docker logout
+                    '''
+                }
+            }
+        }
         }
     }
     post {
