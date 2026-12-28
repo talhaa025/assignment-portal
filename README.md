@@ -37,3 +37,19 @@ CI reaches the receiver through a Cloudflare tunnel (`cloudflared tunnel --url h
 - Repository: https://github.com/talhaa025/assignment-portal
 - Demo site: https://talhaa025.github.io/assignment-portal/
 Deployed automatically by Jenkins.
+## Dockerfile method
+```
+docker build -t portal:latest .
+docker run -d --name portal-manual -p 5000:5000 -v portal-manual:/data portal:latest
+docker run --rm portal:latest python -m pytest -v -p no:cacheprovider
+```
+
+## Compose method
+```
+docker compose up -d --build
+docker compose run --rm --build test
+docker compose down
+```
+`docker compose down -v` also deletes the saved submissions.
+
+Docker Hub: https://hub.docker.com/r/YOUR_USERNAME/portal
