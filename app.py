@@ -4,7 +4,9 @@ from urllib.parse import urlparse
 from flask import Flask, request, render_template_string
 
 app = Flask(__name__)
-DATA_FILE = os.environ.get("DATA_FILE", "submissions.json")
+DATA_DIR = os.environ.get("DATA_DIR", "data")
+os.makedirs(DATA_DIR, exist_ok=True)
+DATA_FILE = os.path.join(DATA_DIR, "submissions.json")
 
 def load():
     if not os.path.exists(DATA_FILE):

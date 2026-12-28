@@ -7,3 +7,6 @@ submissions.json
 test-report.json
 final-report.json
 .pytest_temp/
+
+data/
+submissions.json
